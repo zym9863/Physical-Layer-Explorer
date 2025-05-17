@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200px" height="200px" viewBox="0 0 200 200" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <title>无线传输</title>
+    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g transform="translate(20, 20)">
+            <!-- 发射塔 -->
+            <rect x="75" y="80" width="10" height="60" fill="#2c3e50"/>
+            <polygon points="80,80 60,120 100,120" fill="#7f8c8d"/>
+            
+            <!-- 信号波 -->
+            <path d="M80,60 C100,60 100,40 120,40" stroke="#3498db" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M80,60 C60,60 60,40 40,40" stroke="#3498db" stroke-width="3" stroke-linecap="round" fill="none"/>
+            
+            <path d="M80,60 C110,60 110,30 140,30" stroke="#2ecc71" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M80,60 C50,60 50,30 20,30" stroke="#2ecc71" stroke-width="3" stroke-linecap="round" fill="none"/>
+            
+            <path d="M80,60 C120,60 120,20 160,20" stroke="#e74c3c" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M80,60 C40,60 40,20 0,20" stroke="#e74c3c" stroke-width="3" stroke-linecap="round" fill="none"/>
+            
+            <!-- 接收设备 -->
+            <rect x="20" y="130" width="30" height="20" rx="3" ry="3" fill="#3498db"/>
+            <rect x="110" y="130" width="30" height="20" rx="3" ry="3" fill="#3498db"/>
+            
+            <!-- 小信号波 -->
+            <path d="M35,130 C35,120 45,120 45,110" stroke="#f39c12" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M125,130 C125,120 115,120 115,110" stroke="#f39c12" stroke-width="2" stroke-linecap="round" fill="none"/>
+            
+            <!-- 标题 -->
+            <text x="80" y="170" font-family="Arial" font-size="16" fill="#2c3e50" text-anchor="middle">无线传输</text>
+        </g>
+    </g>
+</svg>
