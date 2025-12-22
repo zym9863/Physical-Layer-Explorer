@@ -28,6 +28,47 @@ const selectedMedia = computed(() => {
 const isComparisonMode = computed(() => {
   return selectedMedia.value.length === 2;
 });
+
+// 解析介质属性为动画参数
+const getAnimationParams = (media: typeof mediaTypes[0]) => {
+  // 传输速度（基于带宽）
+  let duration = 3; // 默认3秒
+  if (media.properties.bandwidth.includes('Tbps')) {
+    duration = 1; // 光纤速度最快
+  } else if (media.properties.bandwidth.includes('10Gbps')) {
+    duration = 2; // 双绞线
+  } else if (media.properties.bandwidth.includes('数百Mbps')) {
+    duration = 2.5; // 同轴电缆
+  } else {
+    duration = 3.5; // 无线传输
+  }
+
+  // 信号衰减（基于衰减描述）
+  let attenuationEnd = 1; // 默认不衰减
+  if (media.properties.attenuation === '高') {
+    attenuationEnd = 0.3; // 高衰减
+  } else if (media.properties.attenuation === '中等') {
+    attenuationEnd = 0.6; // 中等衰减
+  } else if (media.properties.attenuation === '低') {
+    attenuationEnd = 0.8; // 低衰减
+  } else if (media.properties.attenuation === '极低') {
+    attenuationEnd = 0.95; // 极低衰减
+  }
+
+  // 抗噪抖动（基于抗噪性描述）
+  let noiseAmplitude = 0; // 默认无抖动
+  if (media.properties.noiseImmunity === '低') {
+    noiseAmplitude = 15; // 抗噪性低，抖动大
+  } else if (media.properties.noiseImmunity === '中等') {
+    noiseAmplitude = 8; // 抗噪性中等，抖动较小
+  } else if (media.properties.noiseImmunity === '高') {
+    noiseAmplitude = 3; // 抗噪性高，抖动很小
+  } else if (media.properties.noiseImmunity === '极高') {
+    noiseAmplitude = 1; // 抗噪性极高，几乎无抖动
+  }
+
+  return { duration, attenuationEnd, noiseAmplitude };
+};
 </script>
 
 <template>
@@ -98,9 +139,15 @@ const isComparisonMode = computed(() => {
       <div class="signal-animation">
         <h3>信号传播动画</h3>
         <div class="animation-container">
-          <div class="animation-placeholder">
-            <p>信号传播动画将在这里展示</p>
-            <p class="note">（动画功能将在后续版本中实现）</p>
+          <div class="transmission-track" v-for="media in selectedMedia" :key="media.id">
+            <div class="track-header">{{ media.name }}</div>
+            <div class="track">
+              <div class="signal-particle" :style="{
+                animationDuration: `${getAnimationParams(media).duration}s`,
+                '--attenuation-end': getAnimationParams(media).attenuationEnd,
+                '--noise-amplitude': getAnimationParams(media).noiseAmplitude + 'px'
+              }"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -308,20 +355,70 @@ tr:hover {
   opacity: 0.1;
 }
 
-.animation-placeholder {
-  text-align: center;
-  color: var(--secondary-color);
-  background-color: white;
-  padding: 20px 30px;
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-sm);
-  z-index: 1;
+.transmission-track {
+  flex: 1;
+  margin: 0 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.note {
-  font-size: 0.85rem;
-  font-style: italic;
-  margin-top: 12px;
-  color: var(--accent-color);
+.track-header {
+  margin-bottom: 15px;
+  font-weight: 600;
+  color: var(--secondary-color);
+  font-size: 1rem;
+}
+
+.track {
+  width: 100%;
+  height: 40px;
+  background-color: white;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, transparent 0%, rgba(var(--primary-color-rgb, 52, 152, 219), 0.05) 50%, transparent 100%);
+}
+
+.track::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  transform: translateY(-50%);
+}
+
+.signal-particle {
+  position: absolute;
+  top: 50%;
+  left: -20px;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, var(--accent-color), var(--primary-color));
+  border-radius: 50%;
+  transform: translateY(-50%);
+  animation: signalMove linear infinite, signalNoise linear infinite, signalFade linear infinite;
+  box-shadow: 0 0 10px var(--accent-color), 0 0 20px var(--accent-color);
+}
+
+@keyframes signalMove {
+  from { left: -20px; }
+  to { left: 100%; }
+}
+
+@keyframes signalFade {
+  from { opacity: 1; transform: translateY(-50%) scale(1); }
+  to { opacity: var(--attenuation-end, 1); transform: translateY(-50%) scale(var(--attenuation-end, 1)); }
+}
+
+@keyframes signalNoise {
+  0%, 100% { transform: translateY(-50%) translateX(0); }
+  25% { transform: translateY(calc(-50% + var(--noise-amplitude, 0px))) translateX(0); }
+  50% { transform: translateY(-50%) translateX(0); }
+  75% { transform: translateY(calc(-50% - var(--noise-amplitude, 0px))) translateX(0); }
 }
 </style>
