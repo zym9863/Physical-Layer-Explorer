@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue';
 import { mediaTypes } from '../utils/mediaData';
 import MediaCard from './MediaCard.vue';
+import SignalPropagationAnimation from './SignalPropagationAnimation.vue';
 
 const selectedMediaIds = ref<string[]>([]);
 
@@ -97,12 +98,7 @@ const isComparisonMode = computed(() => {
 
       <div class="signal-animation">
         <h3>信号传播动画</h3>
-        <div class="animation-container">
-          <div class="animation-placeholder">
-            <p>信号传播动画将在这里展示</p>
-            <p class="note">（动画功能将在后续版本中实现）</p>
-          </div>
-        </div>
+        <SignalPropagationAnimation :media="selectedMedia" />
       </div>
     </div>
   </div>
@@ -281,47 +277,5 @@ tr:hover {
   width: 30px;
   height: 2px;
   background-color: var(--accent-color);
-}
-
-.animation-container {
-  border: 2px dashed var(--border-color);
-  border-radius: var(--border-radius);
-  padding: 25px;
-  height: 220px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--light-color);
-  position: relative;
-  overflow: hidden;
-}
-
-.animation-container::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(45deg, transparent 49%, var(--border-color) 49%, var(--border-color) 51%, transparent 51%);
-  background-size: 20px 20px;
-  opacity: 0.1;
-}
-
-.animation-placeholder {
-  text-align: center;
-  color: var(--secondary-color);
-  background-color: white;
-  padding: 20px 30px;
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-sm);
-  z-index: 1;
-}
-
-.note {
-  font-size: 0.85rem;
-  font-style: italic;
-  margin-top: 12px;
-  color: var(--accent-color);
 }
 </style>
